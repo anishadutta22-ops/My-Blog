@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Notebook</title>
+<meta name="description" content="Notes, half-finished thoughts, and things worth remembering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <h1><a href="index.html" id="site-title">The Notebook</a></h1>
+    <p id="site-tagline">Notes, half-finished thoughts, and things worth remembering.</p>
+  </header>
+
+  <main id="post-list"></main>
+
+  <footer class="site-footer">
+    <span id="site-author"></span>
+  </footer>
+
+</div>
+
+<script src="posts.js"></script>
+<script>
+  document.getElementById('site-title').textContent = SITE.title;
+  document.title = SITE.title;
+  document.getElementById('site-tagline').textContent = SITE.tagline;
+  document.getElementById('site-author').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.author;
+
+  const list = document.getElementById('post-list');
+
+  if (POSTS.length === 0) {
+    list.innerHTML = '<p class="empty">No entries yet. Add one in posts.js.</p>';
+  } else {
+    list.innerHTML = POSTS.map(post => `
+      <article class="entry">
+        <div class="entry-date">${formatDate(post.date)}</div>
+        <div>
+          <h2><a href="post.html?id=${encodeURIComponent(post.id)}">${escapeHtml(post.title)}</a></h2>
+          <p>${escapeHtml(post.excerpt)}</p>
+          <div class="tags">
+            ${post.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+</body>
+</html>
